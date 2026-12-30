@@ -5,10 +5,20 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+from importlib import resources
 from typing import Callable, Optional, Sequence
 
 from micmute import __version__
 from micmute.backends import Backend, BackendError, select_backend
+
+
+class PrintCompletions(argparse.Action):
+    """Emit the requested shell script before a command or backend is needed."""
+
+    def __call__(self, parser, namespace, values, option_string=None):
+        script = resources.files("micmute").joinpath("completions").joinpath(f"micmute.{values}")
+        print(script.read_text(encoding="utf-8"), end="")
+        parser.exit()
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -23,6 +33,12 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument("--json", action="store_true", help="print machine-readable output")
     parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
+    parser.add_argument(
+        "--completions",
+        action=PrintCompletions,
+        choices=("bash", "zsh", "fish"),
+        help="print a shell completion script and exit",
+    )
     return parser
 
 

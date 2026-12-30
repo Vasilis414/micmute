@@ -59,6 +59,24 @@ The exit code is `0` on success, `1` if the microphone could not be read or
 changed, and `2` for wrong usage. With `--json`, failures print
 `{"error": "..."}`.
 
+### Shell completions
+
+Run the line for your shell to enable completion in the current session:
+
+```bash
+# Bash
+source <(micmute --completions bash)
+
+# Zsh (after compinit)
+source <(micmute --completions zsh)
+
+# Fish
+micmute --completions fish | source
+```
+
+Add the same line to your shell's startup file to load it automatically.
+Generating the script and pressing Tab do not access the microphone.
+
 ### Bind it to a key
 
 Sway or i3:

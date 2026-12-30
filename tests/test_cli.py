@@ -74,3 +74,29 @@ def test_unknown_command_is_a_usage_error():
     with pytest.raises(SystemExit) as info:
         main(["explode"])
     assert info.value.code == 2
+
+
+@pytest.mark.parametrize(
+    "shell, registration",
+    [
+        ("bash", "complete -F _micmute micmute"),
+        ("zsh", "compdef _micmute micmute"),
+        ("fish", "complete -c micmute"),
+    ],
+)
+def test_completions_without_backend(capsys, shell, registration):
+    with pytest.raises(SystemExit) as info:
+        main(["--completions", shell], lambda: pytest.fail("selected an audio backend"))
+    assert info.value.code == 0
+    captured = capsys.readouterr()
+    assert not captured.err
+    assert registration in captured.out
+    for word in ("mute", "unmute", "toggle", "status", "json", "completions"):
+        assert word in captured.out
+
+
+def test_unknown_completion_shell_is_a_usage_error(capsys):
+    with pytest.raises(SystemExit) as info:
+        main(["--completions", "unknown"], lambda: pytest.fail("selected an audio backend"))
+    assert info.value.code == 2
+    assert not capsys.readouterr().out
