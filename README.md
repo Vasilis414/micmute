@@ -3,18 +3,19 @@
 [![CI](https://github.com/Vasilis414/micmute/actions/workflows/ci.yml/badge.svg)](https://github.com/Vasilis414/micmute/actions/workflows/ci.yml)
 ![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-blue)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
-<!-- Enable after the first PyPI release:
-[![PyPI](https://img.shields.io/pypi/v/micmute)](https://pypi.org/project/micmute/)
--->
 
 Mute, unmute or toggle your default microphone with one command. Bind it to a
 key, call it from a script, or show the state in your status bar.
 
+## Demo
+
+Output captured with the test suite’s fake microphone backend.
+
 ```console
 $ micmute toggle
 muted
-$ micmute status
-muted
+$ micmute status --json
+{"muted": true, "backend": "fake"}
 ```
 
 ## Features
@@ -50,10 +51,7 @@ python -m pip install git+https://github.com/Vasilis414/micmute
 
 Every command prints the resulting state. Add `--json` for machine-readable output:
 
-```console
-$ micmute status --json
-{"muted": false, "backend": "pactl"}
-```
+Use `micmute status --json` to read the state as JSON.
 
 The exit code is `0` on success, `1` if the microphone could not be read or
 changed, and `2` for wrong usage. With `--json`, failures print

@@ -20,6 +20,11 @@ classifiers = [
     "Operating System :: POSIX :: Linux",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
     "Topic :: Multimedia :: Sound/Audio :: Mixers",
 ]
 dependencies = []
@@ -33,6 +38,7 @@ micmute = "micmute.cli:main"
 [project.urls]
 Homepage = "https://github.com/Vasilis414/micmute"
 Issues = "https://github.com/Vasilis414/micmute/issues"
+Changelog = "https://github.com/Vasilis414/micmute/releases"
 
 [tool.hatch.version]
 path = "src/micmute/__init__.py"
