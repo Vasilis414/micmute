@@ -74,3 +74,16 @@ def test_unknown_command_is_a_usage_error():
     with pytest.raises(SystemExit) as info:
         main(["explode"])
     assert info.value.code == 2
+
+
+def test_failed_readback_after_mute_reports_error_as_json(capsys):
+    class FailedReadback(FakeBackend):
+        def is_muted(self):
+            raise BackendError("microphone disconnected")
+
+    backend = FailedReadback()
+    assert main(["mute", "--json"], lambda: backend) == 1
+    assert backend.changes == [True]
+    captured = capsys.readouterr()
+    assert json.loads(captured.out) == {"error": "microphone disconnected"}
+    assert captured.err == ""

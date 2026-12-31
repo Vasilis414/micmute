@@ -31,3 +31,4 @@ jobs:
       - run: python -m pip install ".[test]"
       - run: python -m pytest
       - run: micmute --version
+      - run: python -m micmute --help
